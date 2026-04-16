@@ -1,0 +1,11 @@
+
+## 🎯 Cara Upload ke GitHub dari HP:
+
+1. **Pakai Termux:**
+```bash
+git init
+git add .
+git commit -m "First commit: Security tools portfolio"
+git branch -M main
+git remote add origin https://github.com/fahril/security-tools.git
+git push -u origin main

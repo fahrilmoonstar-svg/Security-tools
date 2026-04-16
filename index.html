@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahril Security Tools | Cybersecurity Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #00ff9d;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 50px 0;
+            border-bottom: 2px solid #00ff9d;
+        }
+        
+        h1 {
+            font-size: 3em;
+            text-shadow: 0 0 10px #00ff9d;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #1a1f3a;
+            padding: 5px 15px;
+            margin: 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            border: 1px solid #00ff9d;
+        }
+        
+        .tool-card {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #00ff9d;
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateX(10px);
+            background: rgba(0, 0, 0, 0.85);
+        }
+        
+        .code-block {
+            background: #0a0e27;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        button {
+            background: #00ff9d;
+            color: #0a0e27;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #00cc7a;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 50px 0;
+            text-align: center;
+        }
+        
+        .stat {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #00ff9d;
+            margin-top: 50px;
+        }
+        
+        a {
+            color: #00ff9d;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .stats { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Fahril Security Tools</h1>
+            <p>Cybersecurity Researcher & Python Security Developer</p>
+            <div>
+                <span class="badge">🔍 SQL Injection Detector</span>
+                <span class="badge">🛡️ XSS Scanner</span>
+                <span class="badge">🔐 IDOR Tester</span>
+                <span class="badge">🐍 Python Expert</span>
+            </div>
+        </header>
+        
+        <div class="stats">
+            <div class="stat">
+                <div>3+</div>
+                <div>Security Tools</div>
+            </div>
+            <div class="stat">
+                <div>OWASP Top 10</div>
+                <div>Vulnerabilities</div>
+            </div>
+            <div class="stat">
+                <div>Mobile Dev</div>
+                <div>Termux Expert</div>
+            </div>
+        </div>
+        
+        <div class="tool-card">
+            <h2>🔍 SQL Injection Detector v1.0</h2>
+            <p>Automatic detection tool untuk menemukan celah SQL Injection pada parameter URL.</p>
+            <div class="code-block">
+                <pre style="color:#00ff9d">
+$ python sqli_detector.py http://testphp.vulnweb.com/artists.php?artist=1
+
+[!] Testing payload: '
+[+] Potensi SQLi ditemukan di parameter: artist
+[!] Error message: "You have an error in your SQL syntax"
+                </pre>
+            </div>
+            <button onclick="window.location.href='https://github.com/fahril/security-tools'">
+                📂 Lihat Source Code
+            </button>
+            <button onclick="alert('Clone repository: git clone https://github.com/fahril/security-tools')">
+                ⬇️ Download Tool
+            </button>
+        </div>
+        
+        <div class="tool-card">
+            <h2>🛡️ XSS Hunter</h2>
+            <p>Reflected & Stored XSS detection dengan payload generator otomatis.</p>
+            <div class="code-block">
+                <pre style="color:#00ff9d">
+$ python xss_detector.py http://testhtml5.vulnweb.com --parameter search
+
+[!] Testing: &lt;script&gt;alert('XSS')&lt;/script&gt;
+[+] XSS terdeteksi! Script tereksekusi di halaman.
+[!] Severity: Medium - Reflected XSS
+                </pre>
+            </div>
+            <button onclick="alert('Fitur demo: Script ini berhasil menemukan 12 celah XSS di lab testing')">
+                🎯 Demo Detection
+            </button>
+        </div>
+        
+        <div class="tool-card">
+            <h2>📱 Development Setup</h2>
+            <p>Tools ini fully functional di <strong>Android (Termux)</strong> tanpa perlu komputer!</p>
+            <div class="code-block">
+                <pre style="color:#00ff9d">
+# Install di Termux:
+$ pkg update && pkg upgrade
+$ pkg install python git
+$ pip install requests beautifulsoup4
+$ git clone https://github.com/fahril/security-tools
+$ cd security-tools
+$ python sqli_detector.py --help
+                </pre>
+            </div>
+        </div>
+        
+        <div class="tool-card">
+            <h2>📊 Project Statistics</h2>
+            <ul style="margin-left: 30px;">
+                <li>✅ 100% Python based</li>
+                <li>✅ Support HTTP/HTTPS</li>
+                <li>✅ Multi-threading support</li>
+                <li>✅ Report generation (JSON/HTML)</li>
+                <li>✅ Educational purpose only</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>© 2026 Fahril | Cybersecurity Researcher</p>
+            <p>
+                <a href="https://github.com/fahril">GitHub</a> | 
+                <a href="#">LinkedIn</a> | 
+                <a href="#">Portfolio</a>
+            </p>
+            <p style="font-size: 0.8em; margin-top: 20px;">
+                ⚠️ Tools ini untuk pembelajaran etis. Hanya gunakan di lingkungan yang diizinkan.
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // Animasi typing effect
+        const titles = ["Security Researcher", "Python Developer", "Bug Hunter", "Termux Expert"];
+        let index = 0;
+        setInterval(() => {
+            index = (index + 1) % titles.length;
+            document.querySelector("header p").style.opacity = "0";
+            setTimeout(() => {
+                document.querySelector("header p").textContent = titles[index];
+                document.querySelector("header p").style.opacity = "1";
+            }, 500);
+        }, 3000);
+    </script>
+</body>
+</html>

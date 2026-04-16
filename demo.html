@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Tools - Fahril Security</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #00ff9d;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #00ff9d;
+        }
+        
+        .demo-box {
+            background: rgba(0,0,0,0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #00ff9d;
+        }
+        
+        input, select {
+            background: #0a0e27;
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            font-family: monospace;
+        }
+        
+        button {
+            background: #00ff9d;
+            color: #0a0e27;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .output {
+            background: #0a0e27;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 3px solid #00ff9d;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+        }
+        
+        .vuln {
+            color: #ff4444;
+        }
+        
+        .safe {
+            color: #00ff9d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Fahril Security Tools - Demo</h1>
+        
+        <div class="demo-box">
+            <h2>🔍 SQL Injection Simulator</h2>
+            <p>Masukkan parameter untuk diuji:</p>
+            <input type="text" id="sqlInput" placeholder="Contoh: 1 OR '1'='1" value="1">
+            <button onclick="testSQL()">Test SQL Injection</button>
+            <div id="sqlOutput" class="output">[!] Klik tombol untuk mulai testing...</div>
+        </div>
+        
+        <div class="demo-box">
+            <h2>🛡️ XSS Simulator</h2>
+            <p>Masukkan script untuk diuji:</p>
+            <input type="text" id="xssInput" placeholder="Contoh: &lt;script&gt;alert('XSS')&lt;/script&gt;">
+            <button onclick="testXSS()">Test XSS</button>
+            <div id="xssOutput" class="output">[!] Klik tombol untuk mulai testing...</div>
+        </div>
+        
+        <div class="demo-box">
+            <h2>🔐 IDOR Simulator</h2>
+            <p>Ubah ID profile:</p>
+            <input type="number" id="idorInput" placeholder="ID (1-100)" value="1">
+            <button onclick="testIDOR()">Test IDOR</button>
+            <div id="idorOutput" class="output">[!] Klik tombol untuk mulai testing...</div>
+        </div>
+        
+        <p style="text-align:center; margin-top:30px;">
+            ⚠️ Ini adalah SIMULASI untuk demo portfolio. Script asli jalan di Termux.
+        </p>
+    </div>
+    
+    <script>
+        function testSQL() {
+            let input = document.getElementById('sqlInput').value;
+            let output = document.getElementById('sqlOutput');
+            
+            output.innerHTML = `[*] Testing payload: '${input}'\n`;
+            
+            setTimeout(() => {
+                if (input.includes("'") || input.includes("OR") || input === "1") {
+                    output.innerHTML += `[!] VULNERABLE! SQL error detected!\n`;
+                    output.innerHTML += `[!] Parameter 'id' rentan terhadap SQL Injection\n`;
+                    output.innerHTML += `[!] Error message: "You have an error in your SQL syntax"`;
+                    output.className = "output vuln";
+                } else {
+                    output.innerHTML += `[-] No SQL injection detected\n[*] Parameter aman`;
+                    output.className = "output safe";
+                }
+            }, 500);
+        }
+        
+        function testXSS() {
+            let input = document.getElementById('xssInput').value;
+            let output = document.getElementById('xssOutput');
+            
+            output.innerHTML = `[*] Testing payload: ${input}\n`;
+            
+            setTimeout(() => {
+                if (input.includes("<script>") || input.includes("alert")) {
+                    output.innerHTML += `[!] XSS DETECTED!\n`;
+                    output.innerHTML += `[!] Script tereksekusi di halaman\n`;
+                    output.innerHTML += `[!] Severity: Medium - Reflected XSS`;
+                    output.className = "output vuln";
+                } else {
+                    output.innerHTML += `[-] No XSS detected\n[*] Input aman`;
+                    output.className = "output safe";
+                }
+            }, 500);
+        }
+        
+        function testIDOR() {
+            let input = document.getElementById('idorInput').value;
+            let output = document.getElementById('idorOutput');
+            
+            output.innerHTML = `[*] Testing ID: ${input}\n`;
+            
+            setTimeout(() => {
+                if (input == "1") {
+                    output.innerHTML += `[*] ID 1: Data milik User A (authorized)\n[-] Aman`;
+                    output.className = "output safe";
+                } else if (input >= 2 && input <= 10) {
+                    output.innerHTML += `[!] ID ${input}: Bisa akses data User lain!\n`;
+                    output.innerHTML += `[!] IDOR Vulnerability confirmed!\n`;
+                    output.innerHTML += `[!] Coba batasi akses berdasarkan session`;
+                    output.className = "output vuln";
+                } else {
+                    output.innerHTML += `[-] ID ${input} tidak ditemukan\n[*] Sistem cukup aman`;
+                    output.className = "output safe";
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>
